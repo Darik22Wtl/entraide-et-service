@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entraide &amp; Service</title>
+<style>
+:root{--pr:#007782;--bg:#fff;--g:#f4f4f4;--bd:#e8e8e8;--tx:#171717;--mu:#757575;--ok:#1fa971;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{max-width:520px;margin:0 auto;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:#fff;padding:14px 16px;z-index:5;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--pr);font-size:19px;font-weight:800}.coin{background:var(--g);padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px}
+.sr{padding:14px 16px 6px}input,select,textarea{width:100%;background:var(--g);border:1px solid transparent;border-radius:10px;padding:12px 14px;margin:0 0 14px;outline:0}
+.sr input{margin:0}input:focus,select:focus,textarea:focus{border-color:var(--pr)}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:6px}.f{padding:0 16px}
+.chips{display:flex;gap:22px;overflow-x:auto;padding:8px 16px 0;border-bottom:1px solid var(--bd)}
+.chips button{background:none;border:0;padding:10px 0;color:var(--mu);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}.chips button.on{color:var(--pr);border-color:var(--pr);font-weight:700}
+.pill{width:auto;margin:12px 16px 0;padding:8px 14px;border-radius:99px;background:var(--g);font-size:14px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;padding:16px}
+.im{position:relative;aspect-ratio:4/5;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:56px;cursor:pointer}
+.im.big{border-radius:0;aspect-ratio:1/1;font-size:110px}.im.sm0{width:56px;aspect-ratio:1;font-size:26px;flex:none}
+.hr{position:absolute;right:8px;bottom:8px;background:#fff;border:0;border-radius:99px;padding:6px 8px;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.dn{position:absolute;left:8px;top:8px;background:var(--ok);color:#fff;font-size:11px;font-style:normal;padding:3px 8px;border-radius:99px}
+.pc{font-weight:800;margin-top:8px}.pc.big{font-size:24px;margin:0}.tt{font-size:14px;margin-top:2px}.sm{font-size:13px;color:var(--mu);margin-top:2px}
+.pd{padding:16px}.pd h2{margin:6px 0}.pd p{line-height:1.5;margin:10px 0 0}
+.sec{padding:18px 16px;border-top:8px solid var(--g)}.sec h3{margin:0 0 12px;font-size:16px}
+.sec p{margin:8px 0;font-size:14px;line-height:1.5}
+.btn{display:block;width:100%;background:var(--pr);color:#fff;border:0;border-radius:10px;padding:13px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.alt{background:#fff;color:var(--pr);border:1px solid var(--pr)}.btn.ok{background:var(--ok)}
+.bk{background:#fff;border:0;font-size:24px;padding:12px 16px;cursor:pointer}
+.av{width:44px;height:44px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}.av.lg{width:64px;height:64px;font-size:24px}
+.seller,.ph,.cv{display:flex;gap:12px;align-items:center}.ph{padding:20px 16px}.cv{padding:12px 16px;border-bottom:1px solid var(--bd);cursor:pointer}
+.msg{padding:9px 13px;border-radius:14px;margin:6px 0;max-width:80%;font-size:14px;background:var(--g)}.msg.me{background:var(--pr);color:#fff;margin-left:auto}
+.pt{margin:16px;font-size:20px}.em0{text-align:center;color:var(--mu);padding:30px 24px;line-height:1.5}
+.wal{margin:0 16px 16px;background:var(--g);border-radius:12px;padding:16px}.wal .btn{margin-top:8px}.bigp{font-size:28px;font-weight:800;color:var(--pr)}
+.lr{display:flex;justify-content:space-between;padding:16px;border-top:1px solid var(--bd);cursor:pointer}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--bd);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;font-size:11px;color:var(--mu);cursor:pointer;padding:4px}nav button span{display:block;font-size:21px}nav button.on{color:var(--pr);font-weight:700}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:9}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.pg div{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;border:2px solid transparent}.pg div.on{border-color:var(--pr)}
+</style></head><body>
+<div class="top"><span class="logo">Entraide &amp; Service</span><span class="coin" id="bal"></span></div>
+<main id="m"></main><nav id="nav"></nav>
+<script>
+const CATS=["Jardin","Bricolage","Ménage","Courses","Cours","Animaux"];
+const COL={"Jardin":"#d6ecdc","Bricolage":"#f6e0c8","Ménage":"#d8e7f8","Courses":"#f8e8bd","Cours":"#e5dcf5","Animaux":"#f7d8de"};
+const EM={"Jardin":"🌿","Bricolage":"🔧","Ménage":"🧹","Courses":"🛒","Cours":"📚","Animaux":"🐾"};
+const ME="Moi";let S=null;
+const seed=()=>({credits:50,ads:[
+{id:1,title:"Tondre ma pelouse",desc:"Environ 120 m², tondeuse fournie.",price:5,cat:"Jardin",by:"Camille",city:"Lyon",likes:[],com:[{by:"Hugo",t:"Dispo samedi matin !"}],rev:[],st:"open"},
+{id:2,title:"Monter un meuble IKEA",desc:"Armoire PAX, 2 heures environ.",price:8,cat:"Bricolage",by:"Karim",city:"Lyon",likes:[],com:[],rev:[],st:"open"},
+{id:3,title:"Garder mon chat 3 jours",desc:"Visite quotidienne, nourriture fournie.",price:6,cat:"Animaux",by:"Léa",city:"Marseille",likes:[],com:[],rev:[{by:"Sam",n:5,t:"Très fiable, merci !"}],st:"open"},
+{id:4,title:"Cours de maths niveau 3e",desc:"1 h de soutien par semaine.",price:7,cat:"Cours",by:"Nadia",city:"Paris",likes:[],com:[],rev:[],st:"open"}],
+msgs:{},tab:"home",sel:null,q:"",cat:"Tous",nid:5,done:0,user:null,city:"Toutes",open:null});
+try{S=JSON.parse(localStorage.getItem("vp")||"null")}catch(e){}
+if(!S)S=seed();
+const save=()=>{try{localStorage.setItem("vp",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+const go=(t,s)=>{S.tab=t;S.sel=s??null;S.open=null;window.scrollTo(0,0);render()};
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const avg=a=>a.rev.length?"★ "+(a.rev.reduce((x,r)=>x+r.n,0)/a.rev.length).toFixed(1)+" ("+a.rev.length+")":"Pas d’avis";
+const find=id=>S.ads.find(a=>a.id==id);
+const PRE=[["🌿","#d6ecdc"],["🚜","#e3efc9"],["🔧","#f6e0c8"],["🧹","#d8e7f8"],["🛒","#f8e8bd"],["📚","#e5dcf5"],["🐾","#f7d8de"],["🍳","#fde0d0"],["🚗","#dfe6ee"],["👶","#fbe3ef"],["💻","#d9e9f2"],["🎨","#f3e3fb"]];
+const vis=a=>a.img?[`background:url(${a.img}) center/cover`,""]:(a.pre!=null&&PRE[a.pre])?[`background:${PRE[a.pre][1]}`,PRE[a.pre][0]]:[`background:${COL[a.cat]}`,EM[a.cat]];
+let NI={img:null,pre:null};
+function mark(){document.querySelectorAll("#pg div").forEach((d,i)=>d.classList.toggle("on",i==NI.pre));const p=$("pv");if(p)p.innerHTML=NI.img?`<div class="im" style="background:url(${NI.img}) center/cover;aspect-ratio:16/10;cursor:default"></div>`:""}
+function selPre(i){NI={img:null,pre:i};mark()}
+function pickImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);NI={img:c.toDataURL("image/jpeg",.7),pre:null};mark();toast("Photo ajoutée ✅")};im.onerror=()=>toast("Image illisible, essayez-en une autre");im.src=r.result};r.readAsDataURL(f)}
+function card(a){const l=a.likes.includes(ME),v=vis(a);return `<div class="it"><div class="im" style="${v[0]}" onclick="go('ad',${a.id})">${v[1]}${a.st=="done"?'<i class="dn">Terminée</i>':""}<button class="hr" onclick="event.stopPropagation();like(${a.id})">${l?"❤️":"🤍"}</button></div>
+<div class="pc">${a.price} crédits</div><div class="tt">${esc(a.title)}</div><div class="sm">📍 ${esc(a.city||"—")} · ${avg(a)}</div></div>`}
+const grid=(l,e)=>l.length?`<div class="gr">${l.map(card).join("")}</div>`:`<p class="em0">${e}</p>`;
+function like(id){const a=find(id),i=a.likes.indexOf(ME);i<0?a.likes.push(ME):a.likes.splice(i,1);save();render()}
+function home(){const cs=["Toutes",...new Set([...S.ads.map(a=>a.city).filter(Boolean),S.user.city])];
+const l=S.ads.filter(a=>a.st!="done"&&(S.cat=="Tous"||a.cat==S.cat)&&((S.city||"Toutes")=="Toutes"||a.city==S.city)&&(a.title+a.desc).toLowerCase().includes(S.q.toLowerCase()));if(S.sort=="asc")l.sort((x,y)=>x.price-y.price);if(S.sort=="desc")l.sort((x,y)=>y.price-x.price);
+return `<div class="sr"><input id="q" placeholder="🔍 Rechercher un service" value="${esc(S.q)}" oninput="S.q=this.value;render(true)"></div>
+<select class="pill" onchange="S.city=this.value;save();render()">${cs.map(c=>`<option ${c==(S.city||"Toutes")?"selected":""} value="${esc(c)}">📍 ${esc(c)}</option>`).join("")}</select>
+<select class="pill" style="margin:12px 0 0" onchange="S.sort=this.value;render()"><option value="">↕ Récentes</option><option value="asc" ${S.sort=="asc"?"selected":""}>Prix croissant</option><option value="desc" ${S.sort=="desc"?"selected":""}>Prix décroissant</option></select>
+<div class="chips">${["Tous",...CATS].map(c=>`<button class="${S.cat==c?"on":""}" onclick="S.cat='${c}';render()">${c}</button>`).join("")}</div>`+grid(l,"Aucune annonce pour ces critères.")}
+function detail(){const a=find(S.sel);if(!a)return "";const v=vis(a),mine=a.by==ME,th=S.msgs[a.id]||[];
+let act=a.st=="done"?`<p>✅ Annonce terminée</p>`+(mine?`<button class="btn alt" onclick="reopen(${a.id})">Rouvrir l’annonce</button>`:""):mine?`<button class="btn ok" onclick="pay(${a.id})">Service rendu : payer ${a.price} crédits</button><button class="btn alt" onclick="endAd(${a.id})">Terminer l’annonce</button>`:`<button class="btn" onclick="$('mi').focus()">💬 Envoyer un message</button><button class="btn ok" onclick="gain(${a.id})">J’ai rendu ce service (+${a.price})</button>`;
+return `<button class="bk" onclick="go('home')">←</button>
+<div class="im big" style="${v[0]}">${v[1]}<button class="hr" onclick="like(${a.id})" style="bottom:12px;right:12px;font-size:20px">${a.likes.includes(ME)?"❤️":"🤍"}</button></div>
+<div class="pd"><div class="pc big">${a.price} crédits</div><h2>${esc(a.title)}</h2><div class="sm">${a.cat} · 📍 ${esc(a.city||"—")}${a.n?` · ✅ rendu ${a.n} fois`:""}</div><p>${esc(a.desc)}</p></div>
+<div class="sec"><div class="seller"><span class="av">${esc(a.by[0])}</span><div><b>${esc(a.by)}</b><div class="sm">${avg(a)}</div></div></div>${act}</div>
+<div class="sec"><h3>Messages privés</h3>${th.map(m=>`<div class="msg ${m.me?"me":""}">${esc(m.t)}</div>`).join("")||"<p class='sm'>Aucun message.</p>"}<input id="mi" placeholder="Écrire un message…"><button class="btn" onclick="send(${a.id})">Envoyer</button></div>
+<div class="sec"><h3>Commentaires (${a.com.length})</h3>${a.com.map(c=>`<p><b>${esc(c.by)}</b> : ${esc(c.t)}</p>`).join("")}<input id="ci" placeholder="Ajouter un commentaire…"><button class="btn alt" onclick="com(${a.id})">Publier</button></div>
+<div class="sec"><h3>Avis (${avg(a)})</h3>${a.rev.map(r=>`<p><b>${esc(r.by)}</b> ${"★".repeat(r.n)} — ${esc(r.t)}</p>`).join("")}<select id="rn"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input id="rt" placeholder="Votre avis…"><button class="btn alt" onclick="rev(${a.id})">Laisser un avis</button></div>
+<div class="sec">${mine?`<button class="btn alt" onclick="delAd(${a.id})">${S.del==a.id?"Confirmer la suppression":"🗑️ Supprimer l’annonce"}</button>`:`<button class="btn alt" onclick="report(${a.id})">🚩 Signaler cette annonce</button><p class="sm">Contenu inapproprié, arnaque, service dangereux…</p>`}</div>`}
+function send(id){const v=$("mi").value.trim();if(!v)return;(S.msgs[id]=S.msgs[id]||[]).push({me:1,t:v});
+setTimeout(()=>{S.msgs[id].push({t:"Merci pour votre message, je vous réponds vite !"});save();if(S.sel==id&&S.tab=="ad")render()},1200);save();render()}
+function com(id){const v=$("ci").value.trim();if(!v)return;find(id).com.push({by:ME,t:v});save();render()}
+function rev(id){const t=$("rt").value.trim();find(id).rev.push({by:ME,n:+$("rn").value,t:t||"—"});save();toast("Avis publié ⭐");render()}
+function pay(id){const a=find(id);if(S.credits<a.price){toast("Crédits insuffisants : achetez-en ou rendez un service");return go("me")}
+S.credits-=a.price;a.n=(a.n||0)+1;addH("Paiement : "+a.title,-a.price);save();toast(`−${a.price} crédits envoyés`);render()}
+function addH(t,n){(S.hist=S.hist||[]).unshift({t:t,n:n,d:new Date().toLocaleDateString("fr-FR")})}
+function delAd(id){if(S.del!=id){S.del=id;toast("Appuyez encore pour confirmer");render();return}S.del=null;S.ads=S.ads.filter(a=>a.id!=id);delete S.msgs[id];save();toast("Annonce supprimée");go("home")}
+function report(id){(S.rep=S.rep||[]).push(id);save();toast("Merci, signalement envoyé 🚩")}
+function delAcc(){if(!S.delacc){S.delacc=1;toast("Appuyez encore pour confirmer");render();return}S=seed();save();render()}
+function endAd(id){find(id).st="done";save();toast("Annonce terminée");render()}
+function reopen(id){find(id).st="open";save();toast("Annonce rouverte");render()}
+function gain(id){const a=find(id);S.credits+=a.price;a.n=(a.n||0)+1;S.done++;addH("Service rendu : "+a.title,a.price);save();toast(`+${a.price} crédits reçus 🎉`);render()}
+function gainOld(id){const a=find(id);S.credits+=a.price;a.st="done";S.done++;save();toast(`+${a.price} crédits reçus 🎉`);render()}
+function add(){const t=$("nt").value.trim();if(!t)return toast("Ajoutez un titre");S.ads.unshift({id:S.nid++,title:t,desc:$("nd").value,price:Math.max(1,+$("np").value||1),cat:$("nc").value,by:ME,city:($("ncity").value.trim()||S.user.city),img:NI.img,pre:NI.pre,likes:[],com:[],rev:[],st:"open"});save();toast("Annonce publiée ✅");go("home")}
+function form(){NI={img:null,pre:null};return `<h2 class="pt">Proposer un service</h2><div class="f"><label>Photo de l’annonce</label><div class="pg" id="pg">${PRE.map((p,i)=>`<div style="background:${p[1]}" onclick="selPre(${i})">${p[0]}</div>`).join("")}</div><label class="btn alt" style="margin:0 0 12px;text-align:center;font-size:16px">📷 Importer ou prendre ma photo<input id="fi" type="file" accept="image/*" style="display:none" onchange="pickImg(this)"></label><div id="pv" style="margin-bottom:14px"></div><label>Titre</label><input id="nt" placeholder="ex. Tondre le jardin"><label>Description</label><textarea id="nd" rows="4" placeholder="Décrivez le service"></textarea>
+<label>Ville</label><input id="ncity" autocomplete="off" oninput="sug('ncity','ncs')" value="${esc(S.user.city)}"><div id="ncs"></div><label>Catégorie</label><select id="nc">${CATS.map(c=>`<option>${c}</option>`).join("")}</select><label>Prix en crédits</label><input id="np" type="number" min="1" value="5"><button class="btn" onclick="add()">Publier l’annonce</button></div>`}
+function inbox(){const ids=Object.keys(S.msgs).filter(id=>find(id));return `<h2 class="pt">Messages</h2>`+(ids.map(id=>{const a=find(id),t=S.msgs[id],m=t[t.length-1];return `<div class="cv" onclick="go('ad',${id})"><div class="im sm0" style="${vis(a)[0]}">${vis(a)[1]}</div><div><b>${esc(a.by)}</b> · ${esc(a.title)}<div class="sm">${esc(m.t)}</div></div></div>`}).join("")||"<p class='em0'>Aucune conversation. Contactez quelqu’un depuis une annonce.</p>")}
+const bk=()=>`<button class="bk" onclick="tg(null)">←</button>`;
+function me(){const mine=S.ads.filter(a=>a.by==ME),liked=S.ads.filter(a=>a.likes.includes(ME));
+if(S.open=="liked")return bk()+`<h2 class="pt" style="margin-top:0">Mes likes</h2>`+grid(liked,"Aucun like pour l’instant.");
+if(S.open=="mine")return bk()+`<h2 class="pt" style="margin-top:0">Mes annonces publiées</h2>`+grid(mine,"Rien de publié pour l’instant.");
+if(S.open=="hist")return bk()+`<h2 class="pt" style="margin-top:0">Historique des crédits</h2>`+((S.hist||[]).map(h=>`<div class="lr"><span>${esc(h.t)}<div class="sm">${h.d}</div></span><b style="color:${h.n>0?"var(--ok)":"#d33"}">${h.n>0?"+":""}${h.n}</b></div>`).join("")||"<p class='em0'>Aucun mouvement pour l’instant.</p>");
+if(S.open=="rules")return bk()+`<h2 class="pt" style="margin-top:0">Règles et sécurité</h2><div class="f"><p>🤝 Soyez respectueux et honnête : décrivez clairement le service et son prix.</p><p>📍 Pour une première rencontre, préférez un lieu public ou venez accompagné.</p><p>💬 Gardez les échanges dans la messagerie de l’appli.</p><p>🚫 Pas de services illégaux, dangereux ou réglementés.</p><p>🚩 Signalez toute annonce ou comportement suspect.</p></div>`;
+const row=(k,i,l,n)=>`<div class="lr" onclick="tg('${k}')"><span>${i} ${l}</span><span>${n} ›</span></div>`;
+return `<div class="ph"><span class="av lg">${esc(S.user.email[0].toUpperCase())}</span><div><b>${esc(S.user.email)}</b><div class="sm">📍 ${esc(S.user.city)}</div></div></div>
+<div class="wal"><div class="sm">Mon solde</div><div class="bigp">${S.credits} crédits</div><p class="sm">Plus de crédits ? Rendez un service ou achetez un pack.</p><button class="btn" onclick="buy(20)">G Pay · +20 crédits · 4,99 €</button><button class="btn" onclick="buy(50)">G Pay · +50 crédits · 9,99 €</button><p class="sm">Démo : aucun paiement réel n’est effectué.</p></div>
+${row("liked","❤️","Mes likes",liked.length)}${row("mine","📢","Mes annonces publiées",mine.length)}<div class="lr"><span>✅ Services rendus</span><span>${S.done}</span></div>${row("hist","🪙","Historique des crédits",(S.hist||[]).length)}${row("rules","🛡️","Règles et sécurité","")}<div class="lr" onclick="logout()"><span>Se déconnecter</span><span>›</span></div><div class="lr" onclick="delAcc()"><span style="color:#d33">${S.delacc?"Confirmer : tout supprimer":"Supprimer mon compte et mes données"}</span><span>›</span></div><div class="lr" onclick="S=seed();save();render()"><span class="sm">Réinitialiser la démo</span></div>`}
+function tg(k){S.open=S.open==k?null:k;window.scrollTo(0,0);render()}
+const CI="Paris|Île-de-France|France;Lyon|Auvergne-Rhône-Alpes|France;Marseille|Provence-Alpes-Côte d’Azur|France;Toulouse|Occitanie|France;Nice|Provence-Alpes-Côte d’Azur|France;Nantes|Pays de la Loire|France;Montpellier|Occitanie|France;Strasbourg|Grand Est|France;Bordeaux|Nouvelle-Aquitaine|France;Lille|Hauts-de-France|France;Rennes|Bretagne|France;Reims|Grand Est|France;Limoges|Nouvelle-Aquitaine|France;Tulle|Corrèze, Nouvelle-Aquitaine|France;Brive-la-Gaillarde|Corrèze, Nouvelle-Aquitaine|France;Brives-Charensac|Haute-Loire, Auvergne-Rhône-Alpes|France;Brives-sur-Charente|Charente-Maritime, Nouvelle-Aquitaine|France;Ussel|Corrèze, Nouvelle-Aquitaine|France;Périgueux|Dordogne, Nouvelle-Aquitaine|France;Cahors|Lot, Occitanie|France;Clermont-Ferrand|Auvergne-Rhône-Alpes|France;Grenoble|Auvergne-Rhône-Alpes|France;Saint-Étienne|Auvergne-Rhône-Alpes|France;Annecy|Auvergne-Rhône-Alpes|France;Chambéry|Auvergne-Rhône-Alpes|France;Dijon|Bourgogne-Franche-Comté|France;Besançon|Bourgogne-Franche-Comté|France;Angers|Pays de la Loire|France;Le Mans|Pays de la Loire|France;Tours|Centre-Val de Loire|France;Orléans|Centre-Val de Loire|France;Poitiers|Nouvelle-Aquitaine|France;La Rochelle|Nouvelle-Aquitaine|France;Pau|Nouvelle-Aquitaine|France;Bayonne|Nouvelle-Aquitaine|France;Brest|Bretagne|France;Toulon|Provence-Alpes-Côte d’Azur|France;Avignon|Provence-Alpes-Côte d’Azur|France;Nîmes|Occitanie|France;Perpignan|Occitanie|France;Le Havre|Normandie|France;Rouen|Normandie|France;Caen|Normandie|France;Amiens|Hauts-de-France|France;Metz|Grand Est|France;Nancy|Grand Est|France;Mulhouse|Grand Est|France;Colmar|Grand Est|France;Ajaccio|Corse|France;Bastia|Corse|France;Bruxelles|Région de Bruxelles|Belgique;Liège|Wallonie|Belgique;Genève|Genève|Suisse;Lausanne|Vaud|Suisse;Montréal|Québec|Canada;Québec|Québec|Canada;Londres|Angleterre|Royaume-Uni;Madrid|Communauté de Madrid|Espagne;Barcelone|Catalogne|Espagne;Rome|Latium|Italie;Milan|Lombardie|Italie;Berlin|Berlin|Allemagne;Lisbonne|Lisbonne|Portugal;Amsterdam|Hollande-Septentrionale|Pays-Bas;New York|New York|États-Unis;Los Angeles|Californie|États-Unis;Dakar|Dakar|Sénégal;Casablanca|Casablanca-Settat|Maroc;Alger|Alger|Algérie;Tunis|Tunis|Tunisie;Abidjan|Abidjan|Côte d’Ivoire;Tokyo|Kantō|Japon;Sydney|Nouvelle-Galles du Sud|Australie;Rio de Janeiro|Rio de Janeiro|Brésil".split(";").map(s=>{const[n,r,c]=s.split("|");return{n,r,c}});
+const nz=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function sug(id,bx){const q=nz($(id).value.trim()),b=$(bx);if(!q){b.innerHTML="";return}
+const fr=x=>x.c.c=="France"?0:1;const m=CI.map((c,i)=>({c,i,s:nz(c.n).startsWith(q)?0:nz(c.n).includes(q)?1:2})).filter(x=>x.s<2).sort((x,y)=>x.s-y.s||fr(x)-fr(y)).slice(0,8);
+b.innerHTML=m.length?m.map(x=>`<div class="cv" style="padding:12px 2px" onclick="pick('${id}','${bx}',${x.i})"><div>📍 <b>${esc(x.c.n)}</b><div class="sm">${esc(x.c.r)} · ${esc(x.c.c)}</div></div></div>`).join(""):`<p class="sm">Ville absente de la liste de démo : écrivez-la telle quelle.</p>`}
+function pick(id,bx,i){$(id).value=CI[i].n;$(bx).innerHTML=""}
+function login(){if(S.pending)return `<div class="f" style="padding-top:28px"><h2>📧 Vérifiez votre e-mail</h2><p class="sm">Un code à 6 chiffres a été envoyé à <b>${esc(S.pending.email)}</b>.</p><p style="background:var(--g);padding:12px;border-radius:10px;font-size:14px">🧪 Démo : aucun e-mail n’est réellement envoyé. Votre code : <b>${S.pending.code}</b></p><input id="lcode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres"><button class="btn" onclick="verify()">Valider</button><button class="btn alt" onclick="back()">Changer d’adresse</button></div>`;
+return `<div class="f" style="padding-top:28px"><h2>👋 Bienvenue</h2><p class="sm">Connectez-vous avec votre e-mail. Un code de vérification vous sera envoyé. Sur cet appareil, vous resterez connecté ensuite.</p><input id="le" type="email" autocomplete="email" placeholder="vous@exemple.fr"><input id="lc" autocomplete="off" oninput="sug('lc','lcs')" placeholder="Votre ville"><div id="lcs" style="margin-bottom:14px"></div><button class="btn" onclick="doLogin()">Continuer</button></div>`}
+function doLogin(){const e=$("le").value.trim(),c=$("lc").value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return toast("E-mail invalide");if(!c)return toast("Indiquez votre ville");S.pending={email:e,city:c,code:String(Math.floor(100000+Math.random()*900000))};save();render()}
+function verify(){const v=$("lcode").value.trim();if(v!==S.pending.code)return toast("Code incorrect");S.user={email:S.pending.email,city:S.pending.city};S.city=S.pending.city;S.pending=null;save();render()}
+function back(){S.pending=null;render()}
+function gLogin(){if(S.pending&&S.pending.pick)return `<div class="f" style="padding-top:28px"><div style="text-align:center"><b style="color:#4285f4;font-size:30px">G</b><h2 style="margin:6px 0">Choisir un compte</h2><p class="sm">pour continuer vers Entraide &amp; Service</p></div><div class="cv" onclick="gPick('alex.martin@gmail.com')"><span class="av">A</span><div><b>Alex Martin</b><div class="sm">alex.martin@gmail.com</div></div></div><div class="cv" onclick="gPick('sophie.durand@gmail.com')"><span class="av">S</span><div><b>Sophie Durand</b><div class="sm">sophie.durand@gmail.com</div></div></div><p class="sm" style="margin-top:18px">Utiliser un autre compte</p><input id="ge" type="email" placeholder="Votre adresse Gmail"><button class="btn" onclick="gOther()">Continuer</button><p class="sm">Démo : ces comptes sont fictifs. Dans la vraie appli, Google affichera vos vrais comptes.</p><button class="btn alt" onclick="back()">Annuler</button></div>`;if(S.pending)return `<div class="f" style="padding-top:28px"><h2>✅ Connecté avec Google</h2><p class="sm">Dernière étape : dans quelle ville rendez-vous service ?</p><input id="lc" autocomplete="off" oninput="sug('lc','lcs')" placeholder="Votre ville"><div id="lcs" style="margin-bottom:14px"></div><button class="btn" onclick="gFinish()">Terminer</button><button class="btn alt" onclick="back()">Changer de compte</button></div>`;
+return `<div class="f" style="padding-top:40px;text-align:center"><div style="font-size:56px">🤝</div><h2>Bienvenue sur Entraide &amp; Service</h2><p class="sm">Rendez service à vos voisins et gagnez des crédits. Vous démarrez avec 50 crédits.</p><button class="btn" style="background:#fff;color:var(--tx);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;gap:10px" onclick="gStart()"><b style="color:#4285f4;font-size:20px">G</b> Continuer avec Google</button><p class="sm" style="margin-top:18px">Démo : la connexion Google est simulée. La vraie version utilisera votre compte Google, et vous resterez connecté sur cet appareil.</p></div>`}
+function gStart(){S.pending={g:1,pick:1};save();render()}
+function gPick(e){S.pending={g:1,email:e};save();render()}
+function gOther(){const e=$("ge").value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return toast("Adresse invalide");gPick(e)}
+function gFinish(){const c=$("lc").value.trim();if(!c)return toast("Indiquez votre ville");S.user={email:S.pending.email||"Compte Google (démo)",city:c};S.city=c;S.pending=null;save();render()}
+function logout(){S.user=null;save();render()}
+function buy(n){S.credits+=n;addH("Achat Google Play",n);save();toast(`Paiement Google simulé · +${n} crédits`);render()}
+function render(keep){if(!S.user){$("bal").textContent="";$("nav").innerHTML="";$("m").innerHTML=gLogin();return}
+const T={home:home,ad:detail,new:form,inbox:inbox,me:me};if(!T[S.tab])S.tab="home";const t=S.tab;
+$("bal").textContent="🪙 "+S.credits;$("m").innerHTML=T[t]();
+$("nav").innerHTML=[["home","🏠","Accueil"],["new","➕","Publier"],["inbox","💬","Messages"],["me","👤","Profil"]].map(([k,i,l])=>`<button class="${t==k||(t=="ad"&&k=="home")?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join("");
+if(keep){const q=$("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}
+render();
+</script></body></html>
